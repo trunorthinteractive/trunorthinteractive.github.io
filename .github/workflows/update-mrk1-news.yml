@@ -1,0 +1,31 @@
+name: Update MRK1 Steam News
+
+on:
+  schedule:
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch latest MRK1 Steam news
+        run: python3 scripts/update_mrk1_news.py
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet mrk1/index.html; then
+            echo "No news updates."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mrk1/index.html
+          git commit -m "Update MRK1 Steam news feed"
+          git push

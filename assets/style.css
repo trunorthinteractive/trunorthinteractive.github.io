@@ -227,6 +227,7 @@ footer .social svg { width: 28px; height: 28px; fill: currentColor; shape-render
 .crt section h2 { animation: crt-head 6.1s steps(1, end) infinite; }
 .crt section:nth-of-type(2) h2 { animation-delay: -2.2s; animation-duration: 7.7s; }
 .crt section:nth-of-type(3) h2 { animation-delay: -4.1s; animation-duration: 8.3s; }
+.crt section:nth-of-type(4) h2 { animation-delay: -1.4s; animation-duration: 7.1s; }
 @keyframes crt-head {
   0%, 95%, 100% { transform: none; text-shadow: none; }
   96% { transform: translateX(2px); text-shadow: -2px 0 #3ff, 2px 0 #f3f; }
@@ -294,3 +295,27 @@ footer .press { margin: 0 0 8px; }
 .trailer .play::after { content: ""; position: absolute; left: 28px; top: 20px; border-left: 22px solid #fff; border-top: 16px solid transparent; border-bottom: 16px solid transparent; }
 .trailer:hover .play, .trailer:focus-visible .play { background: #ff8f8f; }
 .trailer-link { text-align: center; }
+
+/* Steam news list */
+.news-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+.news-list li a {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding: 12px 16px;
+  background: rgba(56, 62, 76, 0.55);
+  border: 2px solid var(--slate);
+  color: var(--snow);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.news-list li a:hover { border-color: var(--mrk-red); transform: translateY(-2px); color: var(--snow); }
+.news-list time { color: var(--mist); font-size: 0.85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.news-list .news-title { color: var(--snow); }
+.news-list li a:hover .news-title { color: var(--mrk-red); }
+.news-list .news-empty { color: var(--mist); }
+.news-all { margin: 14px 0 0; text-align: right; font-size: 0.9rem; }
+@media (max-width: 640px) {
+  .news-list li a { grid-template-columns: 1fr; gap: 2px; }
+}
