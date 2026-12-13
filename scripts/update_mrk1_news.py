@@ -40,7 +40,7 @@ def render_items(items: list[dict]) -> str:
 
     lines: list[str] = []
     for item in items:
-        gid = str(item["gid"])
+        gid = str(int(item["gid"]))
         title = html.escape(item["title"].strip(), quote=False)
         ts = int(item["date"])
         date_obj = dt.datetime.fromtimestamp(ts, tz=dt.timezone.utc)
