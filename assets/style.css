@@ -396,6 +396,7 @@ footer .press { margin: 0 0 8px; }
 .feltbox .more { margin-top: 24px; color: var(--mist); }
 .feltbox .more strong { color: var(--snow); }
 .feltbox .shots a:hover img { border-color: var(--felt-gold); }
+.feltbox .trailer img { image-rendering: auto; }
 .feltbox footer .social a:hover { color: var(--felt-gold); }
 @media (max-width: 640px) {
   .feltbox .feature { grid-template-columns: 1fr; gap: 10px; }

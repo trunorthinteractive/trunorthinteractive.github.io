@@ -122,6 +122,16 @@
     </div>
 
     <section>
+      <h2>Trailer</h2>
+      <!-- Click-to-load: nothing from YouTube loads until the player is pressed. -->
+      <button class="trailer" type="button" data-id="lkwkb5TR7fM" aria-label="Play the Feltcast.tv announcement trailer">
+        <img src="../assets/feltcast-shot-1-heist.png" alt="Feltcast.tv announcement trailer thumbnail">
+        <span class="play" aria-hidden="true"></span>
+      </button>
+      <p class="trailer-link"><a href="https://www.youtube.com/watch?v=lkwkb5TR7fM" target="_blank" rel="noopener">Watch on YouTube</a></p>
+    </section>
+
+    <section>
       <h2>About</h2>
       <p>Put Feltcast on the TV, join from your phone with a four-letter code, and build your sock puppet. Roll stitched dice around a full studio board, buy items, pull off last-second trophy heists, and vote on minigames between turns.</p>
       <div class="features">
@@ -183,5 +193,20 @@
     </p>
     <a href="../privacy/">Privacy</a> · &copy; 2026 TruNorth Interactive. All rights reserved.
   </footer>
+
+  <script>
+    // Trailer loads the YouTube player only when pressed.
+    document.querySelectorAll(".trailer").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var f = document.createElement("iframe");
+        f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
+        f.title = "Feltcast.tv trailer";
+        f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        f.allowFullscreen = true;
+        f.className = "trailer";
+        b.replaceWith(f);
+      });
+    });
+  </script>
 </body>
 </html>
